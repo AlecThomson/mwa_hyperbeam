@@ -248,10 +248,9 @@ impl SkaLowEepGrid {
             wp * (1.0 - wt),
             wp * wt,
         ];
-        let mut out = [c64::default(); 4];
-        for k in 0..4 {
-            out[k] = row0[0][k] * w[0] + row0[1][k] * w[1] + row1[0][k] * w[2] + row1[1][k] * w[3];
-        }
+        let out: [c64; 4] = std::array::from_fn(|k| {
+            row0[0][k] * w[0] + row0[1][k] * w[1] + row1[0][k] * w[2] + row1[1][k] * w[3]
+        });
         Ok(Jones::from(out))
     }
 
